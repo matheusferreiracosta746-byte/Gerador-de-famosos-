@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sensi Famosos</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.box{
+    width:350px;
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px red;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#painel{
+    display:none;
+}
+
+#resultado{
+    margin-top:15px;
+    text-align:left;
+    background:#222;
+    padding:10px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="login">
+<h2>Gerador de Sensi Famosos</h2>
+
+<input type="password" id="senha" placeholder="Digite o login">
+
+<button onclick="entrar()">Entrar</button>
+
+<p id="erro"></p>
+</div>
+
+<div id="painel">
+<h2>Gerador de Sensi</h2>
+
+<input type="text" id="marca" placeholder="Marca do celular">
+
+<input type="text" id="famoso" placeholder="@ do famoso">
+
+<button onclick="gerar()">Gerar Sensi</button>
+
+<div id="resultado"></div>
+</div>
+
+</div>
+
+<script>
+function entrar(){
+    let senha = document.getElementById("senha").value;
+
+    if(senha === "Manu"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("painel").style.display="block";
+    }else{
+        document.getElementById("erro").innerHTML="Login incorreto!";
+    }
+}
+
+function gerar(){
+
+    let marca = document.getElementById("marca").value;
+    let famoso = document.getElementById("famoso").value;
+
+    if(marca == "" || famoso == ""){
+        alert("Preencha todos os campos.");
+        return;
+    }
+
+    let geral = Math.floor(Math.random()*20)+180;
+    let redDot = Math.floor(Math.random()*20)+180;
+    let x2 = Math.floor(Math.random()*20)+170;
+    let x4 = Math.floor(Math.random()*20)+160;
+    let awm = Math.floor(Math.random()*20)+120;
+    let livre = Math.floor(Math.random()*20)+180;
+
+    document.getElementById("resultado").innerHTML =
+    "<b>Marca:</b> "+marca+"<br>" +
+    "<b>Famoso:</b> "+famoso+"<br><br>" +
+    "🎯 Geral: "+geral+"<br>" +
+    "🎯 Red Dot: "+redDot+"<br>" +
+    "🎯 Mira 2x: "+x2+"<br>" +
+    "🎯 Mira 4x: "+x4+"<br>" +
+    "🎯 AWM: "+awm+"<br>" +
+    "🎯 Olhadinha Livre: "+livre;
+}
+</script>
+
+</body>
+</html>
